@@ -1,10 +1,7 @@
 import Link from "next/link";
-import {
-  caseStudies,
-  contactLinks,
-  testimonials,
-  writing,
-} from "@/data/portfolio";
+import { ArrowIcon } from "@/components/arrow-icon";
+import { ContactLinksGrid } from "@/components/contact-links-grid";
+import { caseStudies, testimonials, writing } from "@/data/portfolio";
 
 const navLinks = [
   { label: "Info", href: "#info" },
@@ -70,6 +67,7 @@ export default function Home() {
                 </span>
               ))}
             </div>
+            <p className="text-sm text-stone-500">And more…</p>
             <div className="grid gap-4 rounded-2xl border border-stone-200 bg-stone-50/60 p-4 sm:grid-cols-3">
               {focusAreas.map((area) => (
                 <div key={area.title} className="space-y-2">
@@ -108,7 +106,7 @@ export default function Home() {
             kicker="Testimonials"
             title="People I've learned a lot from."
             summary="Feedback from design leads, engineers, and collaborators who trusted me with their hardest problems."
-            actionLabel="View all testimonials"
+            actionLabel="View All Testimonials (18)"
             actionHref="https://magenta-stick-914728.framer.app/testimonials"
           />
           <div className="grid gap-6 md:grid-cols-2">
@@ -131,7 +129,7 @@ export default function Home() {
 
         <section id="writing" className="space-y-6">
           <SectionHeader
-            kicker="What I've been thinking about"
+            kicker="What I've been thinking about lately"
             title="Writing & research notes."
             summary="Long-form reflections on tooling, processes, and the future of AI-enabled experiences."
           />
@@ -222,25 +220,7 @@ export default function Home() {
             </h2>
             <p className="text-lg text-stone-700">- kev :)</p>
           </div>
-          <div className="grid gap-4 md:grid-cols-3">
-            {contactLinks.map((link) => (
-              <Link
-                key={link.label}
-                href={link.href}
-                target={link.href.startsWith("http") ? "_blank" : undefined}
-                rel={link.href.startsWith("http") ? "noopener noreferrer" : undefined}
-                className="group rounded-2xl border border-white/70 bg-white/90 p-5 shadow-[0_10px_60px_rgba(217,69,11,0.15)] transition hover:-translate-y-1"
-              >
-                <p className="text-sm uppercase tracking-[0.28em] text-stone-500">
-                  {link.label}
-                </p>
-                <p className="mt-3 font-semibold text-stone-900">
-                  {link.description}
-                </p>
-                <ArrowIcon className="mt-4 text-stone-900" />
-              </Link>
-            ))}
-          </div>
+          <ContactLinksGrid />
           <div className="flex flex-wrap items-center justify-between gap-4 border-t border-white/60 pt-4 text-sm text-stone-700">
             <span>Going back up?</span>
             <Link
@@ -261,7 +241,7 @@ type CaseStudyProps = (typeof caseStudies)[number];
 function CaseStudyCard(props: CaseStudyProps) {
   return (
     <Link
-      href={`/work/${props.slug}`}
+      href={props.href}
       className="group block h-full"
       prefetch={false}
     >
@@ -288,7 +268,7 @@ function CaseStudyCard(props: CaseStudyProps) {
 function CaseStudyTile(props: CaseStudyProps) {
   return (
     <Link
-      href={`/work/${props.slug}`}
+      href={props.href}
       className="group block rounded-2xl border border-stone-200/80 bg-white/80 p-5 shadow-[0_15px_70px_rgba(15,10,6,0.08)] transition hover:-translate-y-1"
       prefetch={false}
     >
@@ -355,20 +335,3 @@ function SectionHeader({
   );
 }
 
-function ArrowIcon({ className }: { className?: string }) {
-  return (
-    <svg
-      className={`h-4 w-4 ${className ?? ""}`}
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth={2}
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      <path d="M5 19 19 5" />
-      <path d="M9 5h10v10" />
-    </svg>
-  );
-}

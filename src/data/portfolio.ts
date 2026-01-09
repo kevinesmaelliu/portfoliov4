@@ -17,7 +17,7 @@ export const caseStudies: CaseStudy[] = [
     title: "Legal Entity Management",
     summary:
       "Helping sales reps manage company relationships in IMA 360, IGS' CRM for commercial and industrial customers.",
-    href: "/work/legal-entity-management",
+    href: "/leen",
     accent: "#d9450b",
     gradient: "linear-gradient(135deg, #1f1b17, #2f251f)",
     tags: ["Enterprise CRM", "Revenue Operations"],
@@ -184,7 +184,7 @@ export const contactLinks = [
     description: "kevinesmaell@outlook.com",
   },
   {
-    label: "DM me on LinkedIn",
+    label: "DM me on Linkedin",
     href: "https://www.linkedin.com/in/kevinesmael/",
     description: "Link opens in a new tab",
   },
