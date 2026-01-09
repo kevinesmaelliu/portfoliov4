@@ -1,44 +1,49 @@
+# See https://help.github.com/articles/ignoring-files/ for more info.
+
 # Dependencies
 node_modules/
-.pnp
-.pnp.js
+/.pnp
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/versions
 
 # Testing
 coverage/
 
-# Production
-build/
-dist/
+# Next.js
 .next/
 out/
 
-# Misc
-.DS_Store
-*.pem
+# Production
+build/
+dist/
 
-# Debug
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-
-# Local env files
+# Env files
 .env
 .env*.local
-
-# Vercel
+.env*
 .vercel
 
 # TypeScript
 *.tsbuildinfo
 next-env.d.ts
 
-# IDE
+# Misc
+.DS_Store
+Thumbs.db
+*.pem
 .vscode/
 .idea/
 *.swp
 *.swo
 *~
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
 
-# OS
-.DS_Store
-Thumbs.db
+# Project artifacts
+reference/
